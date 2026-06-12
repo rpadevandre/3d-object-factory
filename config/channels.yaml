@@ -1,0 +1,18 @@
+sketchfab:
+  enabled: true
+  api_base: "https://api.sketchfab.com/v3"
+  fee_pct: 0.30
+  title_max_len: 48
+  tags_max: 15
+
+cgtrader:
+  enabled: false
+  api_base: "https://api.cgtrader.com"
+  fee_pct: 0.30
+  title_max_len: 80
+  tags_max: 15
+
+turbosquid:
+  enabled: false
+  mode: rpa          # sin API publica: automatizacion supervisada o manual
+  fee_pct: 0.40

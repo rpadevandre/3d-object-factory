@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/factory/assets/*
+data/factory/reports/*
+data/factory/backups/*
+!data/factory/**/.gitkeep
+*.egg-info/
+.venv/

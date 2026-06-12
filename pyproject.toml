@@ -1,0 +1,42 @@
+[project]
+name = "object-factory-3d"
+version = "0.1.0"
+description = "3D Object Factory - Fabrica autonoma de activos 3D basada en Agent Swarms"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.2",
+    "motor>=3.4",                 # MongoDB async
+    "redis>=5.0",                 # Redis Streams (bus de eventos)
+    "httpx>=0.27",
+    "anthropic>=0.34",            # LLM de razonamiento
+    "qdrant-client>=1.9",         # Vector DB
+    "trimesh>=4.4",               # Validacion de mallas
+    "numpy>=1.26",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pyyaml>=6.0",
+    "python-slugify>=8.0",
+    "apscheduler>=3.10",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "mongomock-motor>=0.0.29", "fakeredis>=2.23", "ruff>=0.4"]
+scraping = ["playwright>=1.44", "beautifulsoup4>=4.12", "pytrends>=4.9"]
+mesh-extra = ["pymeshlab>=2023.12"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

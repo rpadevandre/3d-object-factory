@@ -1,0 +1,24 @@
+# Configuracion operativa de la fabrica
+cycles:
+  market_research_cron: "0 6 * * *"      # investigacion diaria 06:00 UTC
+  planning_cron: "0 8 * * 1"             # planificacion semanal lunes 08:00
+  sales_tracking_minutes: 60             # tracking cada hora
+  learning_cron: "0 4 * * 0"             # aprendizaje domingo 04:00
+
+production:
+  max_concurrent_generations: 2
+  max_specs_per_cycle: 5
+  max_qc_attempts: 3
+
+qc:
+  min_aesthetic_score: 70
+  max_uv_overlap_pct: 2.0
+  require_watertight_for_stl: true
+
+budget:
+  daily_usd: 10.0
+  max_cost_per_asset_usd: 2.0
+
+publishing:
+  default_channels: ["sketchfab"]
+  human_gate: true

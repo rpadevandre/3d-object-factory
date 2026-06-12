@@ -1,0 +1,20 @@
+niche_allocations:
+  3d printable miniatures: 5
+  sci-fi modular environments: 5
+niche_seeds:
+- low poly game props
+- sci-fi modular environments
+- 3d printable miniatures
+- archviz furniture
+- stylized food assets
+opportunity_score_weights:
+  avg_price: 0.15
+  capability_fit: 0.15
+  demand: 0.35
+  inverse_competition: 0.25
+  trend_saturation_penalty: 0.1
+pricing_rules:
+  default_margin_target: 0.6
+  max_price_usd: 120
+  min_price_usd: 5
+version: v7
