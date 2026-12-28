@@ -9,11 +9,15 @@ Veras: investigacion -> persona -> spec -> generacion (malla real con trimesh)
 """
 import asyncio
 import os
+import shutil
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-os.environ.setdefault("HUMAN_GATE_PUBLISH", "false")
-os.environ.setdefault("PUBLISH_MODE", "dry_run")
-os.environ.setdefault("GENERATION_PROVIDER", "mock")
-os.environ.setdefault("ASSETS_ROOT", "./data/factory")
+# Always override live settings, including values inherited from the shell.
+os.environ.update(HUMAN_GATE_PUBLISH="false", PUBLISH_MODE="dry_run",
+                  GENERATION_PROVIDER="mock", ANTHROPIC_API_KEY="",
+                  MESHY_API_KEY="", TRIPO_API_KEY="", SKETCHFAB_API_TOKEN="",
+                  CGTRADER_API_KEY="")
 
 from fakeredis import aioredis as fakeaioredis        # noqa: E402
 from mongomock_motor import AsyncMongoMockClient      # noqa: E402
@@ -98,4 +102,9 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    from factory import settings
+    with TemporaryDirectory() as tmp:
+        settings.CONFIG_DIR = shutil.copytree(settings.CONFIG_DIR, Path(tmp) / "config")
+        os.environ["ASSETS_ROOT"] = str(Path(tmp) / "assets")
+        settings.get_settings.cache_clear()
+        asyncio.run(main())

@@ -10,7 +10,8 @@ import yaml
 
 from factory.agents.base import BaseAgent
 from factory.models import Event, StrategyUpdate, Task
-from factory.settings import CONFIG_DIR, get_strategy
+from factory import settings
+from factory.settings import get_strategy
 
 
 class LearningAgent(BaseAgent):
@@ -42,7 +43,7 @@ class LearningAgent(BaseAgent):
         await self.db.strategy_updates.insert_one(update.model_dump(by_alias=True))
         strategy["version"] = new_version
         strategy["niche_allocations"] = allocations
-        (CONFIG_DIR / "strategy.yaml").write_text(
+        (settings.CONFIG_DIR / "strategy.yaml").write_text(
             yaml.safe_dump(strategy, allow_unicode=True), encoding="utf-8")
 
         return [Event(type="strategy.updated",
