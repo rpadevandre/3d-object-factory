@@ -27,6 +27,10 @@ def validate_mesh(path: str, tris_budget: int) -> tuple[GeometryReport, list[dic
     )
     report.tris_ok = report.tris <= tris_budget
 
+    return report, mesh_reasons(report, tris_budget)
+
+
+def mesh_reasons(report: GeometryReport, tris_budget: int) -> list[dict]:
     reasons = []
     if not report.tris_ok:
         reasons.append({"check": "tris_budget",
@@ -38,7 +42,7 @@ def validate_mesh(path: str, tris_budget: int) -> tuple[GeometryReport, list[dic
                         "detail": f"{report.degenerate_faces} caras degeneradas"})
     if not report.winding_consistent:
         reasons.append({"check": "normals", "detail": "winding inconsistente"})
-    return report, reasons
+    return reasons
 
 
 def auto_fix_mesh(path: str, tris_budget: int) -> tuple[GeometryReport | None, list[str]]:

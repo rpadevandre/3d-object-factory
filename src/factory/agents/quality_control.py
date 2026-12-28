@@ -3,7 +3,7 @@ import time
 
 from factory.agents.base import BaseAgent
 from factory.models import AssetStatus, Event, QCReport, QCResult, Task
-from factory.pipeline3d.validators.mesh_checks import auto_fix_mesh, validate_mesh
+from factory.pipeline3d.validators.mesh_checks import auto_fix_mesh, mesh_reasons, validate_mesh
 from factory.settings import get_ops_config
 
 
@@ -30,18 +30,18 @@ class QualityControlAgent(BaseAgent):
         fixes: list[str] = []
 
         needs_watertight = "stl" in spec["formats"] and cfg.get("require_watertight_for_stl", True)
-        failed = (not geometry.tris_ok
-                  or geometry.degenerate_faces > 0
-                  or (needs_watertight and not geometry.watertight))
+        def fails_checks(report):
+            return (not report.tris_ok
+                    or report.degenerate_faces > 0
+                    or (needs_watertight and not report.watertight))
 
-        if failed:
-            # Intento de auto-correccion antes de rechazar
+        if fails_checks(geometry):
             fixed_geometry, fixes = auto_fix_mesh(mesh_path, tris_budget)
             if fixed_geometry is not None:
-                geometry, reasons = fixed_geometry, []
-                failed = (not geometry.tris_ok
-                          or (needs_watertight and not geometry.watertight))
+                geometry = fixed_geometry
+                reasons = mesh_reasons(geometry, tris_budget)
 
+        failed = fails_checks(geometry)
         result = QCResult.APPROVED if not failed else QCResult.REJECTED
         report = QCReport(
             asset_id=asset["_id"], version=asset["current_version"], result=result,

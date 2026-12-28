@@ -36,3 +36,7 @@ Running a demo also used to rewrite the checked-in strategy. The demo now copies
 ## Limits
 
 The sandbox drains queues sequentially. It does not establish multi-worker delivery guarantees, artistic quality, real-world demand or marketplace acceptance. See the [Spanish documentation](README.es.md) for the service layout and optional integrations.
+
+## When a repair only partly works
+
+The agent used to approve a repaired mesh if it met the triangle and closure requirements, even if a degenerate face remained. The same checks now run before and after repair. The [regression test](tests/test_repair_policy.py) simulates two repair outcomes and checks the saved report and routing decision. The [mesh tests](tests/test_mesh_checks.py) exercise the real geometry library separately.
